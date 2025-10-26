@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-canary
+  labels:
+    app: myapp
+    version: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp
+      version: canary
+  template:
+    metadata:
+      labels:
+        app: myapp
+        version: canary
+    spec:
+      containers:
+      - name: frontend
+        image: myrepo/frontend:canary
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: myrepo/backend:canary
+        ports:
+        - containerPort: 5000
